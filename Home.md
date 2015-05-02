@@ -23,8 +23,8 @@ Importe o projeto do servidor para o Eclipse. Após carregar todo o projeto, sig
 
 ## Configurar/Utilizar Tomcat7:
 
-Com o Eclipse aberto, vá até a aba 'Servers' na parte inferior (caso não encontre a aba, vá em _Window > Show View > Servers_), clique direito na área em branco: _New > Server_.
-Escolha o Tomcat v7.0 e navegue até a pasta que foi descompactada seu Tomcat7. Confirme (**OK**). Com isso, o Tomcat7 está configurado ao Eclipse.
+Com o Eclipse aberto, vá até a aba 'Servers' na parte inferior (caso não encontre a aba, vá em _Window > Show View > Servers_), clique com o botão direito na área em branco: _New > Server_.
+Escolha o Tomcat v7.0 e navegue até a pasta que foi descompactado seu Tomcat7. Confirme (**OK**). Com isso, o Tomcat7 está configurado no Eclipse.
 
 ## Configurar/Utilizar MongoDB:
 
@@ -38,15 +38,15 @@ Abra o prompt de comando e acesse a pasta 'bin' contida no local onde descompact
 Abra outro prompt de comando, acesse a pasta bin novamente e execute:
 	mongo.exe
 
-**I)** Criar usuario admin no mongodb
-	use admin
-	db.addUser("admin","nutri123")
+**I)** Criar usuario admin no mongodb  
+	> use admin
+	> db.addUser("admin","nutri123")
 
-**II)** autenticar como admin e criar a o usuario no bd que armazenara as informacoes
-	db.auth("admin","nutri123")
-	use nutridb
-	db.addUser("nutri","nutripwd123")
+**II)** autenticar como admin e criar a o usuario no bd que armazenara as informacoes  
+	> db.auth("admin","nutri123")
+	> use nutridb
+	> db.addUser("nutri","nutripwd123")
 
-**III)** Após autenticar, 'reinicie' o prompt que está aberto o passo (*) e execute:
+**III)** Após autenticar, 'reinicie' o prompt que está aberto o passo (*) e execute:  
 	mongod --dbpath C:\local\da\pasta\mongo\db\ (local da pasta que criou) --auth
 
