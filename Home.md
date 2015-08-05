@@ -81,8 +81,8 @@ $ tar -zxvf apache-tomcat-7.0.61.tar.gz
   - Por exemplo, em sistemas 64-bit:  
 
 ```
-$ wget http://goo.gl/um7hJn -O mongodb-linux-x86_64-debian71-3.0.2.tgz
-$ tar -zxvf mongodb-linux-x86_64-debian71-3.0.2.tgz
+$ wget https://fastdl.mongodb.org/linux/mongodb-linux-x86_64-ubuntu1204-3.0.5.tgz
+$ tar -zxvf mongodb-linux-x86_64-ubuntu1204-3.0.5.tgz
 ```
 
 ## Começando:  
@@ -105,14 +105,14 @@ Escolha `Apache > Tomcat v7.0` e navegue até `/home/user/tomcat/`, que é a pas
 
 ```
   > use admin  
-  > db.addUser("admin","nutri123")
+  > db.createUser({user: "admin", pwd: "nutri123", roles:[]})
 ```
   - Faça login como o usuário recém criado e crie o usuário que sera usado pela aplicação para acessar o banco, da seguinte forma:
 
 ```
   > db.auth("admin","nutri123")  
   > use nutridb  
-  > db.addUser("nutri","nutripwd123")  
+  > db.createUser({user: "nutri", pwd: "nutri123", roles:[]})
 ```
 
   - Termine o processo aberto no primeiro terminal (`Ctrl+C`) e inicie novamente, mas desta vez usando autenticação.  
